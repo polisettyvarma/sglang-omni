@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 05, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -332,6 +332,14 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/fireredteam.html">FireRedTeam</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/firered_tts3.html">FireRedTTS3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/higurashi_ai.html">Higurashi AI</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/haru.html">Haru</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
 </ul>
@@ -612,7 +620,9 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#launch">Launch</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-minicpm-o">Native Full Duplex: MiniCPM-o</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-personaplex">Native Full Duplex: PersonaPlex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-with-motion-miburi">Native Full Duplex with Motion: MIBURI</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-nemotron-voicechat">Native Full Duplex: Nemotron VoiceChat</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-haru">Native Full Duplex: Haru</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turn-based-qwen3-omni">Turn-Based: Qwen3-Omni</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-cascade">Streaming Cascade</a></li>
 </ul>
@@ -620,6 +630,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-a-client">Connect a Client</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-demo">Browser Demo</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-protocol">Native Full-Duplex Protocol</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#let-minicpm-o-finish-a-reply">Let MiniCPM-o finish a reply</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-bench-runbook">Full-Duplex-Bench runbook</a><ul class="pst-show_toc_level nav section-nav flex-column">
@@ -692,9 +703,9 @@
 <tbody>
 <tr class="row-even"><td><p>Native full duplex</p></td>
 <td><p>One model listens and speaks at the same time and decides itself when to talk</p></td>
-<td><p>MiniCPM-o 4.5; also PersonaPlex and Nemotron VoiceChat</p></td>
-<td><p>1</p></td>
-<td><p><a class="reference internal" href="#native-full-duplex-minicpm-o"><span class="std std-ref">MiniCPM-o</span></a></p></td>
+<td><p>MiniCPM-o 4.5; also PersonaPlex, Nemotron VoiceChat, and Haru</p></td>
+<td><p>1 (4 for Haru-122B)</p></td>
+<td><p><a class="reference internal" href="#native-full-duplex-minicpm-o"><span class="std std-ref">MiniCPM-o</span></a>, <a class="reference internal" href="#native-full-duplex-haru"><span class="std std-ref">Haru</span></a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">minicpmo</span></code> (default)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">run-native-duplex</span></code></p></td>
 </tr>
@@ -743,11 +754,15 @@
 <td><p>None</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">download</span> <span class="pre">nvidia/NVIDIA-NemotronLabs-VoiceChat-11B</span></code> (the tokenizer comes from <code class="docutils literal notranslate"><span class="pre">nvidia/NVIDIA-Nemotron-Nano-9B-v2</span></code>; see <a class="reference internal" href="../cookbook/nemotron_voicechat.html"><span class="std std-doc">Nemotron VoiceChat</span></a>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Turn-based: Qwen3-Omni</p></td>
+<tr class="row-odd"><td><p>Native: Haru</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">haru-speech==0.1.1</span></code> (the <code class="docutils literal notranslate"><span class="pre">haru</span></code> extra)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">download</span> <span class="pre">higurashi-ai/Haru-4B</span></code> or <code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">download</span> <span class="pre">higurashi-ai/Haru-122B-A10B-Preview</span></code> (see <a class="reference internal" href="../cookbook/haru.html"><span class="std std-doc">Haru</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Turn-based: Qwen3-Omni</p></td>
 <td><p>None</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">download</span> <span class="pre">Qwen/Qwen3-Omni-30B-A3B-Instruct</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Cascaded</p></td>
+<tr class="row-odd"><td><p>Cascaded</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">websockets</span> <span class="pre">httpx</span></code>, the dependencies of <a class="reference internal" href="../cookbook/qwen3_asr.html"><span class="std std-doc">Qwen3-ASR</span></a> and <a class="reference internal" href="../cookbook/qwen3_tts.html"><span class="std std-doc">Qwen3-TTS</span></a>, and a separate venv for the <a class="reference internal" href="#the-forced-alignment-worker"><span class="std std-ref">forced-alignment worker</span></a></p></td>
 <td><p>The profile’s models; see <a class="reference internal" href="#streaming-cascade"><span class="std std-ref">Streaming Cascade</span></a></p></td>
 </tr>
@@ -957,6 +972,62 @@
 </div>
 <p>The whole session is one response: <code class="docutils literal notranslate"><span class="pre">response.created</span></code> arrives with the first output, each unit brings 80 ms of agent audio (160 ms for the first), and <code class="docutils literal notranslate"><span class="pre">response.done</span></code> follows the end of the input. The transcript is the words the model speaks, streamed word piece by word piece. <code class="docutils literal notranslate"><span class="pre">response.cancel</span></code> and <code class="docutils literal notranslate"><span class="pre">conversation.item.truncate</span></code> are answered with <code class="docutils literal notranslate"><span class="pre">not_supported</span></code>, and the capabilities grant neither <code class="docutils literal notranslate"><span class="pre">supports_cancel</span></code> nor <code class="docutils literal notranslate"><span class="pre">supports_truncate</span></code>: a client can only mute its own playback, and the model keeps talking. The session variant only accepts <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> requests; use the default pipeline for <code class="docutils literal notranslate"><span class="pre">/generate</span></code> and chat completions.</p>
 </section>
+<section id="native-full-duplex-with-motion-miburi">
+<h3>Native Full Duplex with Motion: MIBURI<a class="headerlink" href="#native-full-duplex-with-motion-miburi" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://github.com/m-hamza-mughal/miburi">MIBURI</a> is served from its checkpoint and holds a full-duplex conversation with body and face motion: a Moshi-family speech LM runs the conversation as <a class="reference internal" href="#native-full-duplex-personaplex"><span class="std std-ref">PersonaPlex</span></a> does, and a gesture LM reads each 80 ms agent frame’s text token and Mimi codes and publishes SMPL-X motion on the reply’s clock. Serving needs only the checkpoint: the gesture LM and its motion codecs are implemented in SGLang-Omni. <a class="reference internal" href="../cookbook/miburi.html"><span class="std std-doc">MIBURI</span></a> covers its installation and the playground’s SMPL-X body.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>m-hamza-mughal/miburi-release-checkpoints<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p>The speech backbone is <code class="docutils literal notranslate"><span class="pre">kyutai/moshiko-pytorch-bf16</span></code>, the speech LM the gesture LM was trained on; it ships no voices and takes no role prompt. <code class="docutils literal notranslate"><span class="pre">--variant</span> <span class="pre">personaplex</span></code> runs <code class="docutils literal notranslate"><span class="pre">nvidia/personaplex-7b-v1</span></code> instead, with its voices and role prompt. That pairing is not quality-verified: the gesture LM was trained on moshiko’s tokens.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--speech-model-path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kyutai/moshiko-pytorch-bf16</span></code>, or <code class="docutils literal notranslate"><span class="pre">nvidia/personaplex-7b-v1</span></code> with <code class="docutils literal notranslate"><span class="pre">--variant</span> <span class="pre">personaplex</span></code></p></td>
+<td><p>Hub repo or local copy of the speech backbone</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_sessions</span></code>, <code class="docutils literal notranslate"><span class="pre">voice</span></code>, <code class="docutils literal notranslate"><span class="pre">instructions</span></code>, <code class="docutils literal notranslate"><span class="pre">sampling</span></code>, <code class="docutils literal notranslate"><span class="pre">--lm.*</span></code>, <code class="docutils literal notranslate"><span class="pre">--code2wav.*</span></code>, <code class="docutils literal notranslate"><span class="pre">--mimi_encode.*</span></code>, <code class="docutils literal notranslate"><span class="pre">--preprocessing.*</span></code></p></td>
+<td><p>As for <a class="reference internal" href="#native-full-duplex-personaplex"><span class="std std-ref">PersonaPlex</span></a>, except no voice and no role prompt on moshiko</p></td>
+<td><p>The speech node</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gesture.factory.experiment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">demoexp_release_gtdm3_goodspk</span></code></p></td>
+<td><p>Gesture LM experiment under the checkpoint’s <code class="docutils literal notranslate"><span class="pre">experiments/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--gesture.factory.speaker_id</span></code></p></td>
+<td><p>3</p></td>
+<td><p>Speaker style, one of the experiment’s <code class="docutils literal notranslate"><span class="pre">speaker_id_to_index.json</span></code> values</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gesture.factory.cfg_coef</span></code>, <code class="docutils literal notranslate"><span class="pre">temporal_temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">temporal_top_p</span></code>, <code class="docutils literal notranslate"><span class="pre">depth_temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">depth_top_p</span></code></p></td>
+<td><p>1.3, 0.9, 0.8, 0.9, 0.95</p></td>
+<td><p>Gesture sampling; temperature 0 picks the most likely code</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--gesture.gpu</span></code></p></td>
+<td><p>0</p></td>
+<td><p>GPU of the gesture node</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">smplx_motion</span></code> chunk has modality <code class="docutils literal notranslate"><span class="pre">motion</span></code>, <code class="docutils literal notranslate"><span class="pre">duration_ms</span></code> 80 and a little-endian float32 payload of 2 frames × 271 values at 25 fps: the 55-joint SMPL-X axis-angle pose in SMPL-X joint order (165), 100 expression coefficients, root translation in meters (3) and root velocity in meters per second (3). While the agent’s last 240 ms of audio are quiet, upper body and face play the checkpoint’s idle motion. Over <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> the session advertises the port under <code class="docutils literal notranslate"><span class="pre">session.sglang.granted.plugin_output_ports</span></code> of <code class="docutils literal notranslate"><span class="pre">session.updated</span></code> and each chunk arrives as an <code class="docutils literal notranslate"><span class="pre">sglang.output_chunk</span></code> event with <code class="docutils literal notranslate"><span class="pre">payload_b64</span></code>; the rest of the protocol is PersonaPlex’s. Over <code class="docutils literal notranslate"><span class="pre">/v1/session</span></code> the reply arrives as <code class="docutils literal notranslate"><span class="pre">personaplex_reply</span></code> chunks from node <code class="docutils literal notranslate"><span class="pre">speech</span></code> and motion as <code class="docutils literal notranslate"><span class="pre">smplx_motion</span></code> chunks from node <code class="docutils literal notranslate"><span class="pre">gesture</span></code>; with the moshiko backbone a session opens there with <code class="docutils literal notranslate"><span class="pre">params</span></code> <code class="docutils literal notranslate"><span class="pre">{&quot;voice&quot;:</span> <span class="pre">&quot;&quot;,</span> <span class="pre">&quot;instructions&quot;:</span> <span class="pre">&quot;&quot;}</span></code>.</p>
+<p>The server is ready when <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">--fail</span> <span class="pre">http://localhost:8000/v1/realtime/capabilities</span></code> returns <code class="docutils literal notranslate"><span class="pre">&quot;plugin_output_ports&quot;:[{&quot;modality&quot;:&quot;motion&quot;,&quot;format&quot;:&quot;smplx_motion&quot;,&quot;params&quot;:{&quot;fps&quot;:25}}]</span></code>. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/eval/miburi_gesture_session.py</span> <span class="pre">--audio</span> <span class="pre">&lt;caller.wav&gt;</span> <span class="pre">--voice</span> <span class="pre">&quot;&quot;</span> <span class="pre">--instructions</span> <span class="pre">&quot;&quot;</span> <span class="pre">--out</span> <span class="pre">&lt;dir&gt;</span></code> streams a recording over <code class="docutils literal notranslate"><span class="pre">/v1/session</span></code> and exits non-zero unless every 80 ms reply frame has one motion chunk with the same <code class="docutils literal notranslate"><span class="pre">t_start_ms</span></code>.</p>
+<p>The MIBURI checkpoint <code class="docutils literal notranslate"><span class="pre">m-hamza-mughal/miburi-release-checkpoints</span></code> is licensed under CC BY-NC 4.0 and may be used for non-commercial purposes only; serving it through SGLang-Omni does not change its license. The gesture LM and motion codecs in <code class="docutils literal notranslate"><span class="pre">sglang_omni/models/miburi/</span></code> are an independent implementation written for SGLang-Omni with the MIBURI authors’ permission. If you use MIBURI, please cite:</p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@InProceedings</span><span class="p">{</span><span class="nl">mughal2026miburi</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{MIBURI: Towards Expressive Interactive Gesture Synthesis}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{M. Hamza Mughal and Rishabh Dabral and Vera Demberg and Christian Theobalt}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">booktitle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Computer Vision and Pattern Recognition (CVPR)}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
 <section id="native-full-duplex-nemotron-voicechat">
 <h3>Native Full Duplex: Nemotron VoiceChat<a class="headerlink" href="#native-full-duplex-nemotron-voicechat" title="Link to this heading">#</a></h3>
 <p><a class="reference external" href="https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B">NemotronLabs VoiceChat 11B</a> is served for full duplex with its <code class="docutils literal notranslate"><span class="pre">session</span></code> variant; <a class="reference internal" href="../cookbook/nemotron_voicechat.html"><span class="std std-doc">Nemotron VoiceChat</span></a> covers its installation and offline usage.</p>
@@ -1007,6 +1078,20 @@
 </table>
 </div>
 <p>The whole session is one response, and every unit brings 80 ms of agent audio, silent while the model listens. The session variant only accepts <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> requests; use the default pipeline for offline recordings.</p>
+</section>
+<section id="native-full-duplex-haru">
+<h3>Native Full Duplex: Haru<a class="headerlink" href="#native-full-duplex-haru" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://huggingface.co/higurashi-ai/Haru-4B">Haru-4B</a> and <a class="reference external" href="https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview">Haru-122B-A10B-Preview</a> serve full-duplex conversations on <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code>; <a class="reference internal" href="../cookbook/haru.html"><span class="std std-doc">Haru</span></a> covers installation, options, and benchmarks. On Linux with CUDA, install the Haru extra and start the realtime server (<code class="docutils literal notranslate"><span class="pre">--model-path</span></code> also accepts a local checkpoint directory):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--prerelease<span class="o">=</span>allow<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[haru]'</span>
+<span class="c1"># Haru-4B on one GPU</span>
+sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>higurashi-ai/Haru-4B<span class="w"> </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+<span class="c1"># Haru-122B-A10B-Preview on four 80 GB GPUs (TP=4)</span>
+sgl-omni<span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span>examples/haru/session_122b_h100.yaml<span class="w"> </span>--model-path<span class="w"> </span>higurashi-ai/Haru-122B-A10B-Preview<span class="w"> </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p>The server warms up <code class="docutils literal notranslate"><span class="pre">max_sessions</span></code> sessions before reporting ready. The WebSocket at <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> accepts 24 kHz mono PCM16 and streams 24 kHz speech with text. Haru processes each 3,200-sample frame as it arrives. <code class="docutils literal notranslate"><span class="pre">sglang.unit.done</span></code> acknowledges each 400 ms of input. Ending input pads the last unit with silence.</p>
+<p>Set a character prompt in <code class="docutils literal notranslate"><span class="pre">session.instructions</span></code> and upload a reference voice as a base64 PCM16 WAV in <code class="docutils literal notranslate"><span class="pre">session.sglang.reference_audio</span></code>. <code class="docutils literal notranslate"><span class="pre">session.sglang.sampling</span></code> accepts <code class="docutils literal notranslate"><span class="pre">temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">top_k</span></code>, <code class="docutils literal notranslate"><span class="pre">top_p</span></code>, <code class="docutils literal notranslate"><span class="pre">guidance_scale</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code>, <code class="docutils literal notranslate"><span class="pre">speak_first</span></code>, <code class="docutils literal notranslate"><span class="pre">eop_bias</span></code>, and <code class="docutils literal notranslate"><span class="pre">dry</span></code>. With <code class="docutils literal notranslate"><span class="pre">speak_first</span></code> enabled, the server sends the initial audio frame after <code class="docutils literal notranslate"><span class="pre">session.updated</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">response.cancel</span></code> ends the current response. The next input frame continues the same model session and starts a new response.</p>
 </section>
 <section id="turn-based-qwen3-omni">
 <h3>Turn-Based: Qwen3-Omni<a class="headerlink" href="#turn-based-qwen3-omni" title="Link to this heading">#</a></h3>
@@ -1407,7 +1492,7 @@ hf<span class="w"> </span>download<span class="w"> </span>thinkingmachines/Inkli
 <ol class="arabic simple">
 <li><p>After <code class="docutils literal notranslate"><span class="pre">session.created</span></code>, send <code class="docutils literal notranslate"><span class="pre">session.update</span></code> and wait for <code class="docutils literal notranslate"><span class="pre">session.updated</span></code>.</p></li>
 <li><p>Send audio with <code class="docutils literal notranslate"><span class="pre">input_audio_buffer.append</span></code> at the pace it is captured; replies arrive while you send.</p></li>
-<li><p>When the audio ends, send <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.end</span></code>, wait for <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.drained</span></code>, then send <code class="docutils literal notranslate"><span class="pre">session.close</span></code>.</p></li>
+<li><p>When the audio ends, send <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.end</span></code>, wait for <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.drained</span></code>, then send <code class="docutils literal notranslate"><span class="pre">session.close</span></code>. With MiniCPM-o natural finish, follow <a class="reference internal" href="#let-minicpm-o-finish-a-reply"><span class="std std-ref">Let MiniCPM-o finish a reply</span></a> before closing.</p></li>
 </ol>
 <p>When the session ends, the server closes the WebSocket with one of these codes:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1461,11 +1546,40 @@ hf<span class="w"> </span>download<span class="w"> </span>thinkingmachines/Inkli
 <td><p><code class="docutils literal notranslate"><span class="pre">max_slice_nums</span></code></p></td>
 <td><p>Higher is sharper but accepts fewer frames per second</p></td>
 </tr>
+<tr class="row-odd"><td><p>Reply finish</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">finish_mode</span></code></p></td>
+<td><p>MiniCPM-o accepts <code class="docutils literal notranslate"><span class="pre">input_end</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">natural</span></code>. Natural finish feeds silence on the server after input ends until the reply completes. A reply cut by the default mode reports <code class="docutils literal notranslate"><span class="pre">incomplete/input_end</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reply tail cap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_tail_units</span></code></p></td>
+<td><p>With natural finish, at most this many one-second silence units run after input ends; default 60, maximum 120. A reply stopped by the cap reports <code class="docutils literal notranslate"><span class="pre">incomplete/max_output_tokens</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>Send camera frames with <code class="docutils literal notranslate"><span class="pre">sglang.input_image.append</span></code>: a base64 JPEG or PNG in <code class="docutils literal notranslate"><span class="pre">image</span></code>, and its position on the audio timeline in <code class="docutils literal notranslate"><span class="pre">sglang.t_ms</span></code>. By default up to 4 frames per second are accepted; <code class="docutils literal notranslate"><span class="pre">session.updated</span></code> reports the actual limit.</p>
 <p><code class="docutils literal notranslate"><span class="pre">response.cancel</span></code> ends the reply in progress: the turn ends, the server drops the audio of that reply it has not sent yet, and <code class="docutils literal notranslate"><span class="pre">response.done</span></code> arrives with status <code class="docutils literal notranslate"><span class="pre">cancelled</span></code> and reason <code class="docutils literal notranslate"><span class="pre">interrupted</span></code> about one second later, once the unit that was running completes. The unit the client did not receive is dropped from the session history, and the thinker then listens on every unit until the user speaks again, so the model does not resume the stopped answer. A cancel with no reply in progress, or a second cancel of the same reply, does nothing. <code class="docutils literal notranslate"><span class="pre">conversation.item.truncate</span></code> with <code class="docutils literal notranslate"><span class="pre">audio_end_ms</span></code> cuts a reply the client stopped, or one the model ended, at the last unit whose audio fully played, never past what the client received.</p>
+</section>
+<section id="let-minicpm-o-finish-a-reply">
+<h3>Let MiniCPM-o finish a reply<a class="headerlink" href="#let-minicpm-o-finish-a-reply" title="Link to this heading">#</a></h3>
+<p>MiniCPM-o ends a turn when the model signals <code class="docutils literal notranslate"><span class="pre">end_of_turn</span></code> or receives an input unit marked <code class="docutils literal notranslate"><span class="pre">eos</span></code>. In the default mode, ending the client’s audio sends that final unit, which can cut off a reply mid-sentence. Simply withholding <code class="docutils literal notranslate"><span class="pre">eos</span></code> would leave the pipeline waiting for its next input unit. In <code class="docutils literal notranslate"><span class="pre">natural</span></code> mode, the server feeds one second of silence at a time. Each unit represents a quiet caller and lets the reply advance. The server can see which unit closes the reply and stop there, while a client padding its recording would have to guess how much silence to send. If the reply stays open for <code class="docutils literal notranslate"><span class="pre">max_tail_units</span></code>, the server ends it and reports <code class="docutils literal notranslate"><span class="pre">incomplete/max_output_tokens</span></code>.</p>
+<p>Suppose a client streams a recording that asks “Name three planets.” The recording ends while MiniCPM-o is still listing them. With the default <code class="docutils literal notranslate"><span class="pre">input_end</span></code> mode, ending input can cut the list short. Choose <code class="docutils literal notranslate"><span class="pre">natural</span></code> when the caller should hear the rest of the answer. Deployments that support this option advertise <code class="docutils literal notranslate"><span class="pre">supports_natural_finish:</span> <span class="pre">true</span></code>.</p>
+<ol class="arabic">
+<li><p>After <code class="docutils literal notranslate"><span class="pre">session.created</span></code>, send this first WebSocket message. Wait for <code class="docutils literal notranslate"><span class="pre">session.updated</span></code> and check that <code class="docutils literal notranslate"><span class="pre">session.sglang.finish_mode</span></code> is <code class="docutils literal notranslate"><span class="pre">natural</span></code> before streaming audio.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"session.update"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cfg-1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"session"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"sglang"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"finish_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"natural"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_tail_units"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Stream the recording as usual. Immediately after the last audio packet, send <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.end</span></code>. The server acknowledges consumed input with <code class="docutils literal notranslate"><span class="pre">sglang.input_audio.drained</span></code>. Keep the WebSocket open and continue playing incoming audio.</p></li>
+<li><p>The server supplies silence one unit at a time so the model can finish speaking. In this example it processes up to 12 one-second units and stops early if the reply finishes. The client can omit padding entirely.</p></li>
+<li><p>For an active reply, read <code class="docutils literal notranslate"><span class="pre">response.status</span></code> and <code class="docutils literal notranslate"><span class="pre">response.status_details.reason</span></code> in its <code class="docutils literal notranslate"><span class="pre">response.done</span></code> event. A natural stop reports <code class="docutils literal notranslate"><span class="pre">completed</span></code> / <code class="docutils literal notranslate"><span class="pre">stop</span></code>. Reaching the tail cap or output token budget reports <code class="docutils literal notranslate"><span class="pre">incomplete</span></code> / <code class="docutils literal notranslate"><span class="pre">max_output_tokens</span></code>. Once input has drained and the reply has ended, send <code class="docutils literal notranslate"><span class="pre">session.close</span></code>.</p></li>
+</ol>
 </section>
 </section>
 <section id="full-duplex-bench-runbook">
@@ -3875,7 +3989,7 @@ python<span class="w"> </span>-m<span class="w"> </span>benchmarks.eval.benchmar
 <p>A node declares the formats it publishes beyond its audio as <code class="docutils literal notranslate"><span class="pre">PluginPort(modality,</span> <span class="pre">format,</span> <span class="pre">params)</span></code> values in the <code class="docutils literal notranslate"><span class="pre">plugin_output</span></code> of its <code class="docutils literal notranslate"><span class="pre">SessionPorts</span></code>, such as <code class="docutils literal notranslate"><span class="pre">PluginPort(&quot;motion&quot;,</span> <span class="pre">&quot;smplx_motion&quot;,</span> <span class="pre">{&quot;fps&quot;:</span> <span class="pre">25})</span></code>; a stage-route node’s are those of its <code class="docutils literal notranslate"><span class="pre">StageGroup.ports</span></code>, and a node of a <code class="docutils literal notranslate"><span class="pre">kind</span></code> declares none. The framework does not read <code class="docutils literal notranslate"><span class="pre">params</span></code>: they tell a client how to render the format. The pipeline’s <code class="docutils literal notranslate"><span class="pre">session_ports()</span></code> lists, once each, the ports whose format their node publishes; a port its node does not publish reaches neither the graph nor the client.</p>
 <p>The node stamps a plugin stream’s chunks on the Session input timeline, as such a stream, body motion or avatar video, also runs while the user speaks. A graph lists the published streams as <code class="docutils literal notranslate"><span class="pre">(node,</span> <span class="pre">format)</span></code> in <code class="docutils literal notranslate"><span class="pre">plugin_streams</span></code>; a <code class="docutils literal notranslate"><span class="pre">shared_timeline</span></code> graph keeps their <code class="docutils literal notranslate"><span class="pre">t_start_ms</span></code> and moves no clock by them, so a reply’s start neither shifts them nor waits for them and <code class="docutils literal notranslate"><span class="pre">turn.done</span></code> never waits for them. A chunk carries the turn of the reply it shows, or none while the node listens; once a turn’s interrupt reaches the node on a control edge, the Session drops the turn’s chunks the node still publishes.</p>
 <p>A port whose frames show each reply, such as a talking avatar’s, also declares <code class="docutils literal notranslate"><span class="pre">&quot;reply_media_wait_ms&quot;</span></code> in its <code class="docutils literal notranslate"><span class="pre">params</span></code>. The server times nothing by it: it tells a client that the frames of a reply carry the reply’s <code class="docutils literal notranslate"><span class="pre">response_id</span></code>, and how long the reply’s audio can wait for them. The cascade playground holds a reply’s audio until a renderer shows the reply’s first frame of such a port, or until the port’s <code class="docutils literal notranslate"><span class="pre">reply_media_wait_ms</span></code> passes from the reply’s first audio without one, so the voice starts with the picture when the frame shows within the wait, and without it once the wait has passed; the first word waits the node’s visual latency. With several such ports the first frame any of them shows starts the audio, and the wait is the longest of theirs. A hidden page draws no frame, so it holds no audio: the held replies play when the page becomes hidden, and a reply that opens while it is hidden plays on arrival. An interrupt or a hang-up drops the held audio with the reply’s frames. <code class="docutils literal notranslate"><span class="pre">playground/cascade/frontend/orb/reply_media_gate.js</span></code> implements it, and a renderer of such a format calls <code class="docutils literal notranslate"><span class="pre">mediaGate.shown(responseId)</span></code> when it shows a reply’s first frame. The page’s session trace keeps what ended each held reply’s wait, as a <code class="docutils literal notranslate"><span class="pre">reply_media.release</span></code> row whose <code class="docutils literal notranslate"><span class="pre">cause</span></code> is <code class="docutils literal notranslate"><span class="pre">frame</span></code>, <code class="docutils literal notranslate"><span class="pre">wait</span></code> or <code class="docutils literal notranslate"><span class="pre">hidden</span></code>. A node sets <code class="docutils literal notranslate"><span class="pre">reply_media_wait_ms</span></code> from its visual latency, a block of the reply’s audio and the block’s compute, so a reply whose picture is late keeps its voice waiting no longer than the node ever needs.</p>
-<p><code class="docutils literal notranslate"><span class="pre">/v1/session</span></code> forwards every published chunk as it is. <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> projects a chunk of a plugin output port as <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;sglang.output_chunk&quot;,</span> <span class="pre">&quot;response_id&quot;:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">null,</span> <span class="pre">&quot;modality&quot;,</span> <span class="pre">&quot;format&quot;,</span> <span class="pre">&quot;t_start_ms&quot;,</span> <span class="pre">&quot;duration_ms&quot;,</span> <span class="pre">&quot;payload&quot;:</span> <span class="pre">&lt;JSON&gt;}</span></code>, with a bytes payload in <code class="docutils literal notranslate"><span class="pre">&quot;payload_b64&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;payload&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">response_id</span></code> is that of the reply of the chunk’s turn, and the chunks of a cancelled reply are dropped. A published format with neither a projection nor a port fails the session. A Session with plugin ports lists them as <code class="docutils literal notranslate"><span class="pre">{&quot;modality&quot;,</span> <span class="pre">&quot;format&quot;,</span> <span class="pre">&quot;params&quot;}</span></code> under <code class="docutils literal notranslate"><span class="pre">plugin_output_ports</span></code>, in <code class="docutils literal notranslate"><span class="pre">session.sglang.granted</span></code> of <code class="docutils literal notranslate"><span class="pre">session.updated</span></code> and at the top level of the capabilities response; a Session without any sends no such key.</p>
+<p><code class="docutils literal notranslate"><span class="pre">/v1/session</span></code> forwards every published chunk as it is. <code class="docutils literal notranslate"><span class="pre">/v1/realtime</span></code> projects a chunk of a plugin output port as <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;sglang.output_chunk&quot;,</span> <span class="pre">&quot;response_id&quot;:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">null,</span> <span class="pre">&quot;modality&quot;,</span> <span class="pre">&quot;format&quot;,</span> <span class="pre">&quot;t_start_ms&quot;,</span> <span class="pre">&quot;duration_ms&quot;,</span> <span class="pre">&quot;payload&quot;:</span> <span class="pre">&lt;JSON&gt;}</span></code>, with a bytes payload in <code class="docutils literal notranslate"><span class="pre">&quot;payload_b64&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;payload&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">response_id</span></code> is that of the reply of the chunk’s turn, and the chunks of a cancelled reply are dropped. A published format with neither a projection nor a port fails the session. A Session with plugin ports lists them as <code class="docutils literal notranslate"><span class="pre">{&quot;modality&quot;,</span> <span class="pre">&quot;format&quot;,</span> <span class="pre">&quot;params&quot;}</span></code> under <code class="docutils literal notranslate"><span class="pre">plugin_output_ports</span></code>, in <code class="docutils literal notranslate"><span class="pre">session.sglang.granted</span></code> of <code class="docutils literal notranslate"><span class="pre">session.updated</span></code> and at the top level of the capabilities response; a Session without any sends no such key. A native duplex deployment served through <code class="docutils literal notranslate"><span class="pre">CoordinatorAdapter</span></code> passes <code class="docutils literal notranslate"><span class="pre">plugin_output_ports=capabilities.plugin_output_ports</span></code> to it, and the adapter sends those chunks as they arrive instead of handing them to its output converter.</p>
 <p>The playground pages draw a format once <code class="docutils literal notranslate"><span class="pre">registerPluginRenderer(format,</span> <span class="pre">render)</span></code> in <code class="docutils literal notranslate"><span class="pre">playground/realtime/frontend/orb/session.js</span></code> or <code class="docutils literal notranslate"><span class="pre">playground/cascade/frontend/orb/session.js</span></code> names it; an unregistered format is logged once to the console and dropped. <code class="docutils literal notranslate"><span class="pre">tests/unit_test/serve/test_realtime_plugin_ports.py</span></code> exercises a fake format on CPU.</p>
 <p id="session-api"><strong>Session API</strong></p>
 <p>A Session takes four operations: <code class="docutils literal notranslate"><span class="pre">open</span></code>, <code class="docutils literal notranslate"><span class="pre">append</span></code>, <code class="docutils literal notranslate"><span class="pre">control</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code>. <code class="docutils literal notranslate"><span class="pre">Client.control_session(identity,</span> <span class="pre">event,</span> <span class="pre">stages=None,</span> <span class="pre">should_preempt=False)</span></code> delivers a <code class="docutils literal notranslate"><span class="pre">session</span></code> control chunk such as <code class="docutils literal notranslate"><span class="pre">interrupt</span></code> to every stage of the Session’s route, or to the named stages, in the Session’s arrival order with its appends; <code class="docutils literal notranslate"><span class="pre">should_preempt</span></code> cancels the stages’ in-flight appends first. On a Session graph the event follows the control edges declared from <code class="docutils literal notranslate"><span class="pre">input</span></code>. A Session delivers its outputs as the nodes produce them, between appends as well as during one, so a client that has spoken may wait for the replies without appending.</p>
@@ -3952,7 +4066,9 @@ interruption or reply-boundary detection to VoiceChat.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#launch">Launch</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-minicpm-o">Native Full Duplex: MiniCPM-o</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-personaplex">Native Full Duplex: PersonaPlex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-with-motion-miburi">Native Full Duplex with Motion: MIBURI</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-nemotron-voicechat">Native Full Duplex: Nemotron VoiceChat</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#native-full-duplex-haru">Native Full Duplex: Haru</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#turn-based-qwen3-omni">Turn-Based: Qwen3-Omni</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-cascade">Streaming Cascade</a></li>
 </ul>
@@ -3960,6 +4076,7 @@ interruption or reply-boundary detection to VoiceChat.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-a-client">Connect a Client</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-demo">Browser Demo</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-protocol">Native Full-Duplex Protocol</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#let-minicpm-o-finish-a-reply">Let MiniCPM-o finish a reply</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex-bench-runbook">Full-Duplex-Bench runbook</a><ul class="pst-show_toc_level nav section-nav flex-column">
@@ -4035,7 +4152,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 05, 2026.
+  Last updated on Dec 07, 2026.
   <br/>
 </p>
   </div>
