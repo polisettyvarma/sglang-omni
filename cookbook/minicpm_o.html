@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -339,6 +339,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ellsa2.html">ELLSA 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
@@ -379,6 +380,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/tts_model_integration.html">TTS Model Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/asr_bench.html">ASR benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_reference/omni_reference_results.html">Omni Understanding Reference Results, May 2026</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/rl_admin_control.html">RL Admin Control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/ci_labels.html">CI Workflows and Labels</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../developer_reference/bump_version.html">Bumping the SGLang Pin</a></li>
@@ -618,12 +620,14 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-requirements">Installation requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-server-and-check-readiness">Start the server and check readiness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-npu">Ascend NPU</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#send-a-chat-request">Send a chat request</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-speech">Text to speech</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex">Full duplex</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-checkpoints">Realtime-Venus checkpoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-delegated-tasks">Realtime-Venus delegated tasks</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative decoding</a></li>
@@ -671,7 +675,7 @@
 <h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
 <section id="installation-requirements">
 <h3>Installation requirements<a class="headerlink" href="#installation-requirements" title="Link to this heading">#</a></h3>
-<p>Follow <a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a> and install the <code class="docutils literal notranslate"><span class="pre">minicpm-o</span></code> extra before starting the default speech-enabled server (for a source install, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--prerelease=allow</span> <span class="pre">-e</span> <span class="pre">'.[minicpm-o]'</span></code>), with the host’s FFmpeg libraries available. Then run the commands on this page from the repository root. For Intel GPUs, follow the <a class="reference internal" href="../other_platforms/installation_xpu.html#minicpm-o-4-5-omni-chat-and-speech-single-xpu"><span class="std std-ref">MiniCPM-o XPU recipe</span></a>. For Ascend NPU, see <a class="reference internal" href="../other_platforms/installation_npu.html#minicpm-o"><span class="std std-ref">Installation — NPU</span></a> for the launch command, configuration, and validated versions.</p>
+<p>Follow <a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a> and install the <code class="docutils literal notranslate"><span class="pre">minicpm-o</span></code> extra before starting the default speech-enabled server (for a source install, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--prerelease=allow</span> <span class="pre">-e</span> <span class="pre">'.[minicpm-o]'</span></code>), with the host’s FFmpeg libraries available. Then run the commands on this page from the repository root. For Intel GPUs, follow the <a class="reference internal" href="../other_platforms/installation_xpu.html#minicpm-o-4-5-omni-chat-and-speech-single-xpu"><span class="std std-ref">MiniCPM-o XPU recipe</span></a>. For Ascend, see <a class="reference internal" href="#ascend-npu"><span class="std std-ref">Ascend NPU</span></a>.</p>
 </section>
 <section id="start-the-server-and-check-readiness">
 <h3>Start the server and check readiness<a class="headerlink" href="#start-the-server-and-check-readiness" title="Link to this heading">#</a></h3>
@@ -679,11 +683,23 @@
 </pre></div>
 </div>
 <p>This serves chat with speech output. Add <code class="docutils literal notranslate"><span class="pre">--text-only</span></code> to serve text output only.</p>
+<p>Code2Wav runs in its own process, and CUDA MPS (<code class="docutils literal notranslate"><span class="pre">mps:</span> <span class="pre">auto</span></code>) lets the stage processes on one GPU run their kernels at the same time. For one request at a time, <code class="docutils literal notranslate"><span class="pre">--mps</span> <span class="pre">off</span></code> is faster.</p>
 <p>In another terminal, check readiness:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fS<span class="w"> </span>http://localhost:8000/health
 </pre></div>
 </div>
 <p>The server is ready when this returns HTTP 200 with <code class="docutils literal notranslate"><span class="pre">&quot;status&quot;:</span> <span class="pre">&quot;healthy&quot;</span></code>. During startup, the endpoint may return HTTP 503 or refuse the connection.</p>
+</section>
+<section id="ascend-npu">
+<h3>Ascend NPU<a class="headerlink" href="#ascend-npu" title="Link to this heading">#</a></h3>
+<p>Follow the <a class="reference internal" href="../other_platforms/installation_npu.html"><span class="std std-doc">NPU installation guide</span></a> and start the speech server from the repository root.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_omni.cli<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>openbmb/MiniCPM-o-4_5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>examples/configs/minicpm_o_npu.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../other_platforms/installation_npu.html#minicpm-o"><span class="std std-ref">MiniCPM-o installation notes</span></a> list the tested software versions and explain how the encoders use NPU streams.</p>
 </section>
 <section id="send-a-chat-request">
 <h3>Send a chat request<a class="headerlink" href="#send-a-chat-request" title="Link to this heading">#</a></h3>
@@ -735,6 +751,16 @@ python<span class="w"> </span>download_models.py<span class="w"> </span>--model<
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sgl-omni<span class="w"> </span>serve<span class="w"> </span>--model-path<span class="w"> </span>Realtime-Venus/Realtime-Venus-Omni<span class="w"> </span>--variant<span class="w"> </span>session<span class="w"> </span>--enable-realtime<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
 </pre></div>
 </div>
+</section>
+<section id="realtime-venus-delegated-tasks">
+<h3>Realtime-Venus delegated tasks<a class="headerlink" href="#realtime-venus-delegated-tasks" title="Link to this heading">#</a></h3>
+<p>Realtime-Venus hands off what it cannot answer by itself, such as today’s weather, as a task: it says a short holding line, keeps listening, and speaks the result once it arrives. Each task leaves the model as a <code class="docutils literal notranslate"><span class="pre">delegate</span></code> function call.</p>
+<p>The client runs the task. The session sends <code class="docutils literal notranslate"><span class="pre">response.function_call_arguments.done</span></code> with the name <code class="docutils literal notranslate"><span class="pre">delegate</span></code> and the arguments <code class="docutils literal notranslate"><span class="pre">{&quot;task&quot;:</span> <span class="pre">&quot;...&quot;}</span></code>, and the client answers with the result:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"conversation.item.create"</span><span class="p">,</span><span class="w"> </span><span class="nt">"item"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"function_call_output"</span><span class="p">,</span><span class="w"> </span><span class="nt">"call_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;call_id&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="s2">"It is sunny and 15 degrees in Shanghai."</span><span class="p">}}</span>
+</pre></div>
+</div>
+<p>The output must not be blank and holds at most 3000 characters. The model reads it once it is idle, so a reply it is speaking goes on, then speaks it.</p>
+<p>A client may declare the function in <code class="docutils literal notranslate"><span class="pre">session.tools</span></code> along with its other settings, as OpenAI Realtime clients do: <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;function&quot;,</span> <span class="pre">&quot;name&quot;:</span> <span class="pre">&quot;delegate&quot;,</span> <span class="pre">&quot;parameters&quot;:</span> <span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;object&quot;,</span> <span class="pre">&quot;properties&quot;:</span> <span class="pre">{&quot;task&quot;:</span> <span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;string&quot;}},</span> <span class="pre">&quot;required&quot;:</span> <span class="pre">[&quot;task&quot;]}}</span></code>. The session calls <code class="docutils literal notranslate"><span class="pre">delegate</span></code> whether the client declares it or not, and refuses any other function and any <code class="docutils literal notranslate"><span class="pre">tool_choice</span></code> but <code class="docutils literal notranslate"><span class="pre">auto</span></code>, since the model alone decides when it hands off a task.</p>
 </section>
 </section>
 <section id="speculative-decoding">
@@ -823,12 +849,14 @@ python<span class="w"> </span>download_models.py<span class="w"> </span>--model<
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-requirements">Installation requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-the-server-and-check-readiness">Start the server and check readiness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-npu">Ascend NPU</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#send-a-chat-request">Send a chat request</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-to-speech">Text to speech</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-duplex">Full duplex</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-checkpoints">Realtime-Venus checkpoints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#realtime-venus-delegated-tasks">Realtime-Venus delegated tasks</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#speculative-decoding">Speculative decoding</a></li>
@@ -868,7 +896,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 07, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

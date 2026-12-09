@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0" />
-    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -339,6 +339,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../cookbook/companies/other.html">Other</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cookbook/ellsa2.html">ELLSA 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cookbook/miburi.html">MIBURI</a></li>
 </ul>
 </details></li>
@@ -379,6 +380,7 @@
 <li class="toctree-l1"><a class="reference internal" href="tts_model_integration.html">TTS Model Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="asr_bench.html">ASR benchmark runbook</a></li>
 <li class="toctree-l1"><a class="reference internal" href="omni_offline_bench.html">MiniCPM-o offline benchmark runbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="omni_reference_results.html">Omni Understanding Reference Results, May 2026</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rl_admin_control.html">RL Admin Control</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">CI Workflows and Labels</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bump_version.html">Bumping the SGLang Pin</a></li>
@@ -1118,7 +1120,7 @@
 </section>
 <section id="hardware-workflows">
 <h2>Hardware workflows<a class="headerlink" href="#hardware-workflows" title="Link to this heading">#</a></h2>
-<p>Each hardware stage is its own workflow. Its gate checks live labels and skips draft blocking, label resolution and lint checks unless its stage label selects it. None of them has model labels. Each keeps a path filter, so a stage label alone does not force a run: a pull request that changes none of the stage’s paths skips its tests.</p>
+<p>Each hardware stage is its own workflow. Its gate checks live labels and skips draft blocking, label resolution and lint checks unless its stage label selects it. None of them has model labels of its own, and a model label never selects a hardware stage; Intel XPU CI additionally runs a listed model’s tests when a model label joins its stage label (see <a class="reference internal" href="#xpu-ci"><span class="std std-ref">XPU CI</span></a>). Each keeps a path filter, so a stage label alone does not force a run: a pull request that changes none of the stage’s paths skips its tests.</p>
 <section id="cpu-ci">
 <h3>CPU CI<a class="headerlink" href="#cpu-ci" title="Link to this heading">#</a></h3>
 <p>CPU CI builds the Intel Xeon image from <code class="docutils literal notranslate"><span class="pre">docker/cpu.Dockerfile</span></code> and runs <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">tests/unit_test/cpu/</span></code> in the job <code class="docutils literal notranslate"><span class="pre">intel-cpu-ci</span> <span class="pre">(unit_test/cpu)</span></code>. Its tests run when the pull request touches <code class="docutils literal notranslate"><span class="pre">sglang_omni/</span></code> (except Markdown files), <code class="docutils literal notranslate"><span class="pre">tests/unit_test/cpu/</span></code>, <code class="docutils literal notranslate"><span class="pre">pyproject_cpu.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/cpu/</span></code>, <code class="docutils literal notranslate"><span class="pre">docker/cpu.Dockerfile</span></code> or the workflow itself.</p>
@@ -1126,8 +1128,9 @@
 </section>
 <section id="xpu-ci">
 <h3>XPU CI<a class="headerlink" href="#xpu-ci" title="Link to this heading">#</a></h3>
-<p>XPU CI pulls or builds the Intel GPU image from <code class="docutils literal notranslate"><span class="pre">docker/xpu.Dockerfile</span></code> and runs the device layer tests in <code class="docutils literal notranslate"><span class="pre">tests/unit_test/xpu/test_device_layer.py</span></code> and the dots.tts flow head and tail tests. Its tests run when the pull request touches <code class="docutils literal notranslate"><span class="pre">sglang_omni/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit_test/xpu/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/unit_test/dots_tts/</span></code>, <code class="docutils literal notranslate"><span class="pre">pyproject_xpu.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/xpu/</span></code>, <code class="docutils literal notranslate"><span class="pre">docker/xpu.Dockerfile</span></code> or the workflow itself.</p>
+<p>XPU CI pulls or builds the Intel GPU image from <code class="docutils literal notranslate"><span class="pre">docker/xpu.Dockerfile</span></code> and runs the test modules listed in the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">Unit</span> <span class="pre">Test</span></code> step of <code class="docutils literal notranslate"><span class="pre">.github/workflows/omni-xpu-ci.yaml</span></code>. Its tests run when the pull request touches a path in that workflow’s <code class="docutils literal notranslate"><span class="pre">xpu</span></code> filter.</p>
 <p>The stage label is <code class="docutils literal notranslate"><span class="pre">run-intel-xpu-ci</span></code>.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">run-intel-xpu-ci</span></code>, a model label also runs that model’s tests on the Intel GPU when <code class="docutils literal notranslate"><span class="pre">XPU_TEST_PATH_BY_MODEL_LABEL</span></code> in <code class="docutils literal notranslate"><span class="pre">.github/scripts/resolve_ci_labels.py</span></code> lists it. <code class="docutils literal notranslate"><span class="pre">run-qwen3-asr-1.7b</span></code> runs <code class="docutils literal notranslate"><span class="pre">tests/unit_test/qwen3_asr/</span></code>, so <code class="docutils literal notranslate"><span class="pre">/tag-and-rerun-ci</span> <span class="pre">intel-xpu</span> <span class="pre">qwen3-asr</span></code> tests Qwen3-ASR on H100 with SeedTTS ASR and on the Intel GPU with its unit tests. A model label without <code class="docutils literal notranslate"><span class="pre">run-intel-xpu-ci</span></code> runs only its H100 jobs. A new entry also belongs in the workflow’s <code class="docutils literal notranslate"><span class="pre">xpu</span></code> filter, or a pull request that changes only that model’s tests skips XPU CI.</p>
 </section>
 <section id="mac-ci">
 <h3>Mac CI<a class="headerlink" href="#mac-ci" title="Link to this heading">#</a></h3>
@@ -1278,7 +1281,7 @@
 </ul>
 <p>It then re-runs all jobs of the newest completed run of each selected workflow on the current PR commit, unless GitHub requires workflow approval. If the newest run is still active, the command leaves it running and re-runs nothing older; run the command again once it finishes to apply the changed labels. Path filters and PR gates still apply.</p>
 <p><code class="docutils literal notranslate"><span class="pre">/tag-run-ci-label</span></code> accepts the same short targets but only updates labels; it also requires at least one target. Labels added by the bot do not start workflows; push a commit or use a tag-and-rerun command to start them. <code class="docutils literal notranslate"><span class="pre">/rerun-failed-ci</span></code> retries failed jobs without changing labels or stopping active runs. PR authors can use it on their own PRs.</p>
-<p>A bot keeps one comment on a pull request with the <code class="docutils literal notranslate"><span class="pre">/tag-and-rerun-ci</span></code> targets that test what it changes. For a changed model directory it names the targets of the stages a model label selects, and of the Full-Duplex-Bench job of MiniCPM-o, Qwen3-Omni and the streaming cascade. For code that every model shares it names <code class="docutils literal notranslate"><span class="pre">asr</span></code>, <code class="docutils literal notranslate"><span class="pre">tts</span></code> and <code class="docutils literal notranslate"><span class="pre">omni</span></code> until a model stage is selected. The comment follows the labels and commits, and a maintainer still starts every run.</p>
+<p>A bot keeps one comment on an open pull request with the <code class="docutils literal notranslate"><span class="pre">/tag-and-rerun-ci</span></code> targets and <code class="docutils literal notranslate"><span class="pre">ci-approved</span></code> status needed to test what it changes. For a changed model directory it names the targets of the stages a model label selects, and of the Full-Duplex-Bench job of MiniCPM-o, Qwen3-Omni and the streaming cascade. For code that every model shares it names <code class="docutils literal notranslate"><span class="pre">asr</span></code>, <code class="docutils literal notranslate"><span class="pre">tts</span></code> and <code class="docutils literal notranslate"><span class="pre">omni</span></code> until a model stage is selected. When an approval-gated workflow is selected or suggested without valid CI approval, it prompts for <code class="docutils literal notranslate"><span class="pre">/approve-ci</span></code> (or notes that <code class="docutils literal notranslate"><span class="pre">/tag-and-rerun-ci</span></code> adds <code class="docutils literal notranslate"><span class="pre">ci-approved</span></code> automatically) instead of reporting all set; when CI approval is in place without any CI selection label for a gated path, it prompts for <code class="docutils literal notranslate"><span class="pre">/tag-and-rerun-ci</span> <span class="pre">unit-test</span></code> (or <code class="docutils literal notranslate"><span class="pre">mac</span></code> for MLX-only code changes) or adding <code class="docutils literal notranslate"><span class="pre">run-lint-only</span></code> manually. The comment follows the labels and commits, and a maintainer still starts every run.</p>
 </section>
 <section id="gate-messages">
 <h2>Gate messages<a class="headerlink" href="#gate-messages" title="Link to this heading">#</a></h2>
@@ -1412,7 +1415,7 @@ By SGLang-Omni Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 07, 2026.
+  Last updated on Dec 09, 2026.
   <br/>
 </p>
   </div>

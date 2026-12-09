@@ -185,7 +185,7 @@ The three jobs share the pull request's Full-Duplex-Bench assets, so they run on
 
 ## Hardware workflows
 
-Each hardware stage is its own workflow. Its gate checks live labels and skips draft blocking, label resolution and lint checks unless its stage label selects it. None of them has model labels. Each keeps a path filter, so a stage label alone does not force a run: a pull request that changes none of the stage's paths skips its tests.
+Each hardware stage is its own workflow. Its gate checks live labels and skips draft blocking, label resolution and lint checks unless its stage label selects it. None of them has model labels of its own, and a model label never selects a hardware stage; Intel XPU CI additionally runs a listed model's tests when a model label joins its stage label (see [XPU CI](#xpu-ci)). Each keeps a path filter, so a stage label alone does not force a run: a pull request that changes none of the stage's paths skips its tests.
 
 ### CPU CI
 
@@ -195,9 +195,11 @@ The stage label is `run-intel-cpu-ci`. `run-unit-test-ci-only` does not select t
 
 ### XPU CI
 
-XPU CI pulls or builds the Intel GPU image from `docker/xpu.Dockerfile` and runs the device layer tests in `tests/unit_test/xpu/test_device_layer.py` and the dots.tts flow head and tail tests. Its tests run when the pull request touches `sglang_omni/`, `tests/unit_test/xpu/`, `tests/unit_test/dots_tts/`, `pyproject_xpu.toml`, `scripts/xpu/`, `docker/xpu.Dockerfile` or the workflow itself.
+XPU CI pulls or builds the Intel GPU image from `docker/xpu.Dockerfile` and runs the test modules listed in the `Run Unit Test` step of `.github/workflows/omni-xpu-ci.yaml`. Its tests run when the pull request touches a path in that workflow's `xpu` filter.
 
 The stage label is `run-intel-xpu-ci`.
+
+With `run-intel-xpu-ci`, a model label also runs that model's tests on the Intel GPU when `XPU_TEST_PATH_BY_MODEL_LABEL` in `.github/scripts/resolve_ci_labels.py` lists it. `run-qwen3-asr-1.7b` runs `tests/unit_test/qwen3_asr/`, so `/tag-and-rerun-ci intel-xpu qwen3-asr` tests Qwen3-ASR on H100 with SeedTTS ASR and on the Intel GPU with its unit tests. A model label without `run-intel-xpu-ci` runs only its H100 jobs. A new entry also belongs in the workflow's `xpu` filter, or a pull request that changes only that model's tests skips XPU CI.
 
 ### Mac CI
 
@@ -291,7 +293,7 @@ It then re-runs all jobs of the newest completed run of each selected workflow o
 
 `/tag-run-ci-label` accepts the same short targets but only updates labels; it also requires at least one target. Labels added by the bot do not start workflows; push a commit or use a tag-and-rerun command to start them. `/rerun-failed-ci` retries failed jobs without changing labels or stopping active runs. PR authors can use it on their own PRs.
 
-A bot keeps one comment on a pull request with the `/tag-and-rerun-ci` targets that test what it changes. For a changed model directory it names the targets of the stages a model label selects, and of the Full-Duplex-Bench job of MiniCPM-o, Qwen3-Omni and the streaming cascade. For code that every model shares it names `asr`, `tts` and `omni` until a model stage is selected. The comment follows the labels and commits, and a maintainer still starts every run.
+A bot keeps one comment on an open pull request with the `/tag-and-rerun-ci` targets and `ci-approved` status needed to test what it changes. For a changed model directory it names the targets of the stages a model label selects, and of the Full-Duplex-Bench job of MiniCPM-o, Qwen3-Omni and the streaming cascade. For code that every model shares it names `asr`, `tts` and `omni` until a model stage is selected. When an approval-gated workflow is selected or suggested without valid CI approval, it prompts for `/approve-ci` (or notes that `/tag-and-rerun-ci` adds `ci-approved` automatically) instead of reporting all set; when CI approval is in place without any CI selection label for a gated path, it prompts for `/tag-and-rerun-ci unit-test` (or `mac` for MLX-only code changes) or adding `run-lint-only` manually. The comment follows the labels and commits, and a maintainer still starts every run.
 
 ## Gate messages
 
